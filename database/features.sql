@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS attendance_outside (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ attendance_id INT NOT NULL UNIQUE,
+ user_id INT NOT NULL,
+ attendance_date DATE NOT NULL,
+ request_id CHAR(64) CHARACTER SET ascii NOT NULL UNIQUE,
+ latitude DECIMAL(10,7) NOT NULL,
+ longitude DECIMAL(10,7) NOT NULL,
+ accuracy_m DECIMAL(10,2) DEFAULT NULL,
+ description VARCHAR(2000) NOT NULL,
+ recorded_at DATETIME NOT NULL,
+ UNIQUE KEY uq_outside_day(user_id,attendance_date),
+ CONSTRAINT fk_outside_attendance FOREIGN KEY (attendance_id) REFERENCES absensi(id) ON UPDATE CASCADE ON DELETE CASCADE,
+ CONSTRAINT fk_outside_user FOREIGN KEY (user_id) REFERENCES users(id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS attendance_evidence (
+ id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ outside_id BIGINT NOT NULL,
+ kind VARCHAR(12) NOT NULL,
+ file_key CHAR(68) CHARACTER SET ascii NOT NULL UNIQUE,
+ mime VARCHAR(30) NOT NULL,
+ bytes INT NOT NULL,
+ sha256 CHAR(64) CHARACTER SET ascii NOT NULL,
+ UNIQUE KEY uq_evidence_kind(outside_id,kind),
+ CONSTRAINT fk_evidence_outside FOREIGN KEY (outside_id) REFERENCES attendance_outside(id) ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS work_schedules (
+ id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ effective_from DATE NOT NULL UNIQUE,
+ starts_at TIME NOT NULL,
+ grace_minutes SMALLINT NOT NULL DEFAULT 0,
+ created_by INT NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

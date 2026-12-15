@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Buka Aplikasi XAMPP di Browser",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-Command", "Start-Process 'http://localhost/absensi/login'"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Buka XAMPP Control Panel",
+      "type": "shell",
+      "command": "C:\\xampp\\xampp-control.exe",
+      "problemMatcher": []
+    },
+    {
+      "label": "Jalankan Aplikasi (Demo Lama 8080)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\scripts\\run-local-demo.ps1"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": false,
+      "problemMatcher": []
+    }
+  ]
+}

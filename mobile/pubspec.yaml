@@ -1,0 +1,25 @@
+name: hadir_mobile
+description: "Hadir Absensi - aplikasi absensi Mitra Mas Motor untuk Android."
+publish_to: 'none'
+version: 1.0.1+2
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  webview_flutter: 4.9.0
+  webview_flutter_android: 3.16.9
+  shared_preferences: 2.5.3
+  image_picker: 1.2.1
+  url_launcher: 6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

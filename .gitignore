@@ -1,0 +1,55 @@
+# Rahasia / konfigurasi lokal
+.env
+.env.*
+!.env.example
+/config/local.php
+/config/production.php
+/config/features.local.php
+/laravel-hadir/.env
+/laravel-hadir/.env.*
+!/laravel-hadir/.env.example
+*.pem
+*.key
+
+# Database, backup, data pengguna
+/storage/
+/uploads/*
+!/uploads/.htaccess
+!/uploads/profile/
+/uploads/profile/*
+!/uploads/profile/.htaccess
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+
+# Runtime / dependency
+/vendor/
+/node_modules/
+/laravel-hadir/vendor/
+/laravel-hadir/node_modules/
+/laravel-hadir/storage/
+/laravel-hadir/bootstrap/cache/
+/laravel-hadir/public/storage/
+/laravel-hadir/.phpunit.result.cache
+/.phpunit.result.cache
+
+# Build aplikasi mobile
+/mobile/build/
+/mobile/.dart_tool/
+/mobile/.flutter-plugins
+/mobile/.flutter-plugins-dependencies
+/mobile/android/.gradle/
+/mobile/android/local.properties
+/mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+/mobile/.idea/
+*.iml
+*.apk
+*.aab
+
+# Artefak / log
+*.zip
+*.log
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+.login-verification{margin:0 0 22px;padding:16px;background:#f1f7f5;border:1px solid #d8e7e1;border-radius:12px;min-width:0}
+.login-verification h2{font-size:14px;margin:0 0 12px;color:#123e38}
+.login-verification p{font-size:12px;line-height:1.6;margin:10px 0 0;color:#526b66}
+#login-turnstile{min-height:65px}
+.verification-retry{margin-top:8px;background:transparent;border:0;padding:4px 0;color:#087f6b;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+.login-card [data-verification-submit]:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:400px){.login-verification{padding:12px 8px}}

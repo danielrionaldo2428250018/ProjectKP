@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Buka Aplikasi XAMPP",
+      "url": "http://localhost/absensi/login",
+      "webRoot": "C:\\xampp\\htdocs\\absensi"
+    },
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Buka Demo Lama (8080)",
+      "url": "http://127.0.0.1:8080/login",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

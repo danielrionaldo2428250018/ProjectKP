@@ -1,0 +1,9 @@
+@extends('layouts.hadir')
+@section('content')
+
+<div class="page-heading"><div><p class="eyebrow">TIM ANDA</p><h1><?= hadir_e($pageTitle) ?></h1><p class="subtitle">Peran menentukan menu dan tindakan yang dapat diakses.</p></div></div>
+<div class="panel"><div class="panel-body"><form method="post" action="<?= hadir_e(hadir_url('process/'.($editing?'user_edit_process':'user_add_process'))) ?>"><?= hadir_csrf_field() ?><input type="hidden" name="id" value="<?= (int)$user['id'] ?>"><div class="form-grid"><div class="field"><label for="nama">Nama lengkap</label><input id="nama" name="nama" value="<?= hadir_e($user['nama']) ?>" maxlength="120" required></div><div class="field"><label for="username">Username</label><input id="username" name="username" value="<?= hadir_e($user['username']) ?>" maxlength="80" pattern="[a-zA-Z0-9._-]+" autocomplete="off" required><small>Huruf, angka, titik, garis bawah, atau tanda hubung.</small></div><div class="field"><label for="password">Password <?= $editing?'baru (opsional)':'' ?></label><input type="password" id="password" name="password" minlength="12" autocomplete="new-password" <?= $editing?'':'required' ?>><small>Minimal 12 karakter. <?= $editing?'Kosongkan untuk mempertahankan password.':'' ?></small><label class="checkbox-line"><input type="checkbox" data-password="password">Tampilkan password</label></div><div class="field"><label for="role">Peran</label><select name="role" id="role"><?php foreach(['KARYAWAN','ADMIN','SUPER_ADMIN'] as $r): ?><option value="<?= $r ?>" <?= $user['role']===$r?'selected':'' ?>><?= str_replace('_',' ',$r) ?></option><?php endforeach; ?></select><small>Karyawan: riwayat sendiri. Admin: kehadiran & mesin. Super admin: termasuk pengelolaan akun.</small></div></div><div class="form-actions"><button type="submit" class="btn-primary">Simpan pengguna</button><a class="btn" href="<?= hadir_e(hadir_url('users')) ?>">Batal</a></div></form></div></div>
+
+
+
+@endsection
